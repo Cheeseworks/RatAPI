@@ -1,0 +1,2 @@
+# ![<3](frame:gj_heartOn_001.png?scale=0.625) [Support me on Ko-fi](https://kofi.cheeseworks.gay/) to make my passion projects possible!
+###### *If you wish to **donate periodically**, visit **[my Patreon page](https://patreon.cheeseworks.gay/)**! Thank you as always! <3*
