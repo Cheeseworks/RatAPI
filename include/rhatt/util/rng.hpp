@@ -19,12 +19,12 @@ namespace cw::rng {
 
     CW_API_DLL bool flip();
 
-    CW_API_DLL uint8_t fast();
-    CW_API_DLL bool chance(uint8_t percent);
+    CW_API_DLL double fast();
+    CW_API_DLL bool chance(double percent);
     CW_API_DLL float pc(size_t precision = 2);
 
-    inline constexpr float chanceToDelayPct(uint8_t chance) noexcept {
-        chance = std::clamp(chance, (uint8_t)0, (uint8_t)100);
-        return 1.0f - ((float)chance / 100.0f);
+    inline constexpr double chanceToDelayPct(double chance) noexcept {
+        chance = std::clamp(chance, 0.0, 100.0);
+        return 1.0 - (chance / 100.0);
     }
 };

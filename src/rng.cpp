@@ -7,12 +7,12 @@ bool rng::flip() {
     return internal::generate<bool>();
 }
 
-uint8_t rng::fast() {
-    return get<uint8_t>(100, 0);
+double rng::fast() {
+    return get(100.0, 0.0);
 }
 
-bool rng::chance(uint8_t percent) {
-    percent = std::clamp(percent, (uint8_t)0, (uint8_t)100);
+bool rng::chance(double percent) {
+    percent = std::clamp(percent, 0.0, 100.0);
     return get(100) <= percent;
 }
 

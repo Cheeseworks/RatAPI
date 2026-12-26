@@ -128,7 +128,7 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
 
     addChildAtPosition(btn, Anchor::Center, { 0.0f, -10.0f });
 
-    auto label = BoxedLabel::create("Enjoying my work? Feel free to <cd>support me</c> through my <cp>Ko-fi page</c> to help continue it!", cw::font::chat, getContentWidth() - 12.5f);
+    auto label = BoxedLabel::create("<cc>Enjoying my work?</c> Feel free to <cd>support me</c> through my <cp>Ko-fi page</c> to help continue my projects!", cw::font::chat, getContentWidth() - 12.5f);
     label->setID("label-box");
     label->setTextScale(0.5f);
     label->setBoxOpacity(200);
@@ -226,7 +226,7 @@ bool KofiPopup::init(ZStringView bgSpr) {
 
     m_mainLayer->addChildAtPosition(border, Anchor::Center);
 
-    auto label = BoxedLabel::create("You can choose to <cd>donate a humble amount</c> or <cg>pay for a mod commission</c> as a means to support me. <cy>Press the badge below</c> to get started.", font::chat, m_mainLayer->getContentWidth() - 20.0f);
+    auto label = BoxedLabel::create("You may choose to <cd>donate a humble amount</c> or <cg>pay for a mod commission</c> as a means to support me. <cy>Press the badge below</c> to get started.", font::chat, m_mainLayer->getContentWidth() - 20.0f);
     label->setTextScale(0.5f);
     label->setBoxColor(colors::rat::gray);
     label->setBoxOpacity(255);
@@ -239,9 +239,17 @@ bool KofiPopup::init(ZStringView bgSpr) {
             web::openLinkInBrowser("https://cwrk.cc/kofi");
         }
     );
-    supportBtn->setID("support-us-btn");
+    supportBtn->setID("donate-btn");
     supportBtn->setScaleMultiplier(1.125f);
+    supportBtn->setEnabled(false);
     supportBtn->setScale(0.0f);
+
+    supportBtn->setAnimationType(Button::AnimationType::Custom);
+
+    static constexpr auto SUPPORT_BTN_SCALE = 1.75f;
+
+    supportBtn->setClickAnimation(CCEaseExponentialOut::create(CCScaleTo::create(0.275f, SUPPORT_BTN_SCALE * supportBtn->getScaleMultiplier())));
+    supportBtn->setReleaseAnimation(CCEaseSineOut::create(CCScaleTo::create(0.325f, SUPPORT_BTN_SCALE)));
 
     m_mainLayer->addChildAtPosition(supportBtn, Anchor::Center, { 0.0f, -27.5f });
 
@@ -258,14 +266,15 @@ bool KofiPopup::init(ZStringView bgSpr) {
 
     supportBtn->runAction(
         CCSequence::createWithTwoActions(
-
             CCEaseExponentialInOut::create(
-                CCScaleTo::create(0.875f, 1.75f)
+                CCScaleTo::create(0.875f, SUPPORT_BTN_SCALE)
             ),
             CallFuncExt::create(
-                [particles]() {
+                [particles, supportBtn]() {
                     particles->resetSystem();
                     particles->update(0.125f);
+
+                    supportBtn->setEnabled(true);
                 }
             )
         )
