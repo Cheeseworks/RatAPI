@@ -31,6 +31,14 @@
         "sprites": [
             "resources/*.png"
         ],
+        "spritesheets": {
+            "CW_btns": [
+                "resources/btns/*.png"
+            ],
+            "CW_badges": [
+                "resources/badges/*.png"
+            ]
+        },
         "files": [
             "resources/*.gif"
         ]

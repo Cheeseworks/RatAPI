@@ -12,6 +12,8 @@
 #include <Geode/binding/FLAlertLayer.hpp>
 
 namespace cw {
+    CW_API_DLL int getHighestZ();
+
     using AlertCallback = geode::Function<void(FLAlertLayer*, bool)>;
     CW_API_DLL FLAlertLayer* showAlert(geode::ZStringView title, std::string content, geode::ZStringView btn1, std::optional<geode::ZStringView> btn2 = std::nullopt, AlertCallback callback = nullptr, float width = 350.0f, bool cancelledByEscape = false);
 
@@ -25,4 +27,7 @@ namespace cw {
 
     CW_API_DLL geode::Button* createProfileBtn(GJUserScore* user, geode::ZStringView font = cw::font::big);
     CW_API_DLL geode::Button* createProfileBtn(std::string username, int accountID, geode::ZStringView font = cw::font::big);
+
+    CW_API_DLL geode::ZStringView getRandomGameBg();
+    CW_API_DLL geode::ZStringView getRandomGameGrnd();
 };

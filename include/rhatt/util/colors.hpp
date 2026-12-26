@@ -86,6 +86,11 @@ namespace cw {
         static constexpr cocos2d::ccColor3B darkOrchid{ 125, 65, 120 };
         static constexpr cocos2d::ccColor3B darkPlum{ 75, 25, 75 };
 
+        namespace rat {
+            static constexpr cocos2d::ccColor3B pink{ 165, 80, 150 };
+            static constexpr cocos2d::ccColor3B gray{ 50, 40, 45 };
+        };
+
         namespace internal {
             inline constexpr cocos2d::ccColor3B lerpColor(cocos2d::ccColor3B const& a, cocos2d::ccColor3B const& b, float t) noexcept {
                 return {

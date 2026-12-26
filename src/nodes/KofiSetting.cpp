@@ -3,13 +3,15 @@
 #include <rhatt/ns.hpp>
 
 #include <rhatt/ui/consts.hpp>
+#include <rhatt/ui/utils.hpp>
 
 #include <rhatt/ui/nodes/WebSprite.hpp>
 
-#include <rhatt/util/rng.hpp>
 #include <rhatt/util/strings.hpp>
+#include <rhatt/util/colors.hpp>
 
 #include <cue/Util.hpp>
+#include <cue/RepeatingBackground.hpp>
 
 #include <Geode/ui/BoxedLabel.hpp>
 #include <Geode/ui/BasedButtonSprite.hpp>
@@ -23,6 +25,22 @@
 
 using namespace geode::prelude;
 using namespace cw;
+
+namespace cw::impl {
+    inline auto addGradient(CCClippingNode* clip, std::optional<int> zOrder = std::nullopt) {
+        auto grad = CCLayerGradient::create(to4B(colors::rat::pink, 125), to4B(colors::rat::gray, 125), { 45.0f, 45.0f });
+        grad->setAnchorPoint({ 0.5f, 0.5f });
+        grad->ignoreAnchorPointForPosition(false);
+        grad->setContentSize(clip->getContentSize());
+        grad->setBlendFunc({ GL_ONE, GL_ONE_MINUS_SRC_ALPHA });
+        grad->setOpacity(100);
+        grad->setZOrder(zOrder.value_or(CW_HIGHEST_Z));
+
+        clip->addChildAtPosition(grad, Anchor::Center);
+
+        return grad;
+    }
+};
 
 Result<std::shared_ptr<SettingV3>> KofiSettingV3::parse(std::string key, std::string modID, cw::json::Value const& json) {
     auto res = std::make_shared<KofiSettingV3>();
@@ -71,23 +89,17 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
 
     addChildAtPosition(clip, Anchor::Center);
 
-    auto bg = CCSprite::create(fmt::format("game_bg_{:02}_001.png", rng::get(59, 1)).c_str());
+    std::string bgSpr{ getRandomGameBg() };
+
+    auto bg = CCSprite::create(bgSpr.c_str());
     bg->setScale(getContentWidth() / bg->getScaledContentWidth());
-    bg->setColor({ 75, 75, 75 });
+    bg->setColor(colors::darkGray);
     bg->setOpacity(200);
     bg->setZOrder(-9);
 
     clip->addChildAtPosition(bg, Anchor::Center, { 0.0f, bg->getScaledContentHeight() * 0.2f });
 
-    auto bgGrad = CCLayerGradient::create({ 165, 80, 150, 125 }, { 50, 40, 45, 125 }, { 45.0f, 45.0f });
-    bgGrad->setAnchorPoint({ 0.5f, 0.5f });
-    bgGrad->ignoreAnchorPointForPosition(false);
-    bgGrad->setContentSize(clip->getContentSize());
-    bgGrad->setBlendFunc({ GL_ONE, GL_ONE_MINUS_SRC_ALPHA });
-    bgGrad->setOpacity(100);
-    bgGrad->setZOrder(-8);
-
-    clip->addChildAtPosition(bgGrad, Anchor::Center);
+    impl::addGradient(clip, -8);
 
     auto btnSpr = ButtonBackgroundSprite::createWithNodeLabel(
         CCSprite::createWithSpriteFrameName("particle_357_001.png"),
@@ -106,8 +118,8 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
 
     auto btn = Button::createWithNode(
         btnSpr,
-        [](auto) {
-            KofiPopup::create()->show();
+        [bgSpr = std::move(bgSpr)](auto) {
+            KofiPopup::create(bgSpr)->show();
         }
     );
     btn->setID("support-me-btn");
@@ -116,14 +128,14 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
 
     addChildAtPosition(btn, Anchor::Center, { 0.0f, -10.0f });
 
-    auto label = BoxedLabel::create("Enjoying my work? Feel free to <cd>support me</c> or <cg>commission a mod for yourself</c> through my <cp>Ko-fi page</c>!", cw::font::chat, getContentWidth() - 12.5f);
+    auto label = BoxedLabel::create("Enjoying my work? Feel free to <cd>support me</c> through my <cp>Ko-fi page</c> to help continue it!", cw::font::chat, getContentWidth() - 12.5f);
     label->setID("label-box");
     label->setTextScale(0.5f);
     label->setBoxOpacity(200);
 
     addChildAtPosition(label, Anchor::Center, { 0.0f, 12.5f });
 
-    static auto isImgPlus = Loader::get()->isModLoaded("prevter.imageplus");
+    static auto const isImgPlus = Loader::get()->isModLoaded("prevter.imageplus");
 
     auto wiggly = CCSprite::create(isImgPlus ? "wiggly.gif"_rat : "wiggly.png"_rat);
     wiggly->setID("little-guy");
@@ -177,12 +189,79 @@ std::shared_ptr<KofiSettingV3> KofiSettingNodeV3::getSetting() const noexcept {
     return std::static_pointer_cast<KofiSettingV3>(SettingNodeV3::getSetting());
 }
 
-bool KofiPopup::init() {
-    if (!Popup::init(270.0f, 150.0f, "GJ_square04.png")) return false;
+bool KofiPopup::init(ZStringView bgSpr) {
+    if (!Popup::init(275.0f, 160.0f, "GJ_square04.png")) return false;
 
-    setID("kofi"_spr);
+    setID("kofi"_rat);
     setTitle("Support my work!");
     setCloseButtonSpr(CircleButtonSprite::createWithSpriteFrameName("close.png"_gode, 0.875f, CircleBaseColor::Pink), 0.825f);
+
+    m_bgSprite->setZOrder(-9);
+
+    auto bgClip = CCClippingNode::create(m_bgSprite);
+    bgClip->setZOrder(-2);
+    bgClip->setAnchorPoint(anchor::center);
+    bgClip->setContentSize(m_mainLayer->getContentSize());
+    bgClip->setAlphaThreshold(0.0f);
+
+    m_mainLayer->addChildAtPosition(bgClip, Anchor::Center);
+
+    auto bg = cue::RepeatingBackground::create(bgSpr.c_str(), 0.625f, cue::RepeatMode::X, m_mainLayer->getContentSize());
+    bg->setColor(colors::darkGray);
+    bg->setSpeed(0.5f);
+
+    bgClip->addChild(bg, -1);
+
+    impl::addGradient(bgClip);
+
+    auto border = cue::createBackground(
+        ccpAdd(m_bgSprite->getScaledContentSize(), { 1.25f, 1.25f }),
+        {
+            .opacity = 255,
+            .texture = "GJ_square07.png",
+            .zOrder = -1,
+            .id = "",
+        }
+    );
+
+    m_mainLayer->addChildAtPosition(border, Anchor::Center);
+
+    auto label = BoxedLabel::create("You can choose to <cd>donate a humble amount</c> or <cg>pay for a mod comission</c> as a means to support me. <cy>Press the badge below</c> to get started.", font::chat, m_mainLayer->getContentWidth() - 12.5f);
+    label->setTextScale(0.5f);
+    label->setBoxColor(colors::rat::gray);
+    label->setBoxOpacity(255);
+
+    m_mainLayer->addChildAtPosition(label, Anchor::Top, { 0.0f, -35.0f }, { 0.5f, 1.0f });
+
+    auto supportBtn = Button::createWithSpriteFrameName(
+        "badge_cw_kofi.png"_rat,
+        [](auto) {
+            web::openLinkInBrowser("https://cwrk.cc/kofi");
+        }
+    );
+    supportBtn->setID("support-us-btn");
+    supportBtn->setScaleMultiplier(1.125f);
+    supportBtn->setScale(0.0f);
+
+    m_mainLayer->addChildAtPosition(supportBtn, Anchor::Center, { 0.0f, -27.5f });
+
+    supportBtn->runAction(
+        CCEaseExponentialInOut::create(
+            CCScaleTo::create(0.875f, 1.75f)
+        )
+    );
+
+    static constexpr auto PARTICLE_STRING = "25,2065,2,885,3,705,155,3,156,4,21,1006,22,1006,145,50a-1a1.25a0.25a25a90a0a20a0a50a50a0a0a0a0a0a0a5a3a0a0a1a0a1a0a1a0a1a0a2a1a0a0a1a0a1a0a1a0a1a0a0a0a0a0a0a42a100a0a-360a0a0a2a1a0a0a0a41a0a0a0a0a0a0a0a0a0a0a0a0a0a0;";
+
+    auto particles = GameToolbox::particleFromString(PARTICLE_STRING, CCParticleSystemQuad::create(), false);
+    particles->resetSystem();
+    particles->update(0.125f);
+    particles->setStartColor(to4F(to4B(colors::rat::gray)));
+    particles->setZOrder(-1);
+
+    cue::rescaleToMatch(particles, supportBtn->getScaledContentWidth() * 1.25f);
+
+    m_mainLayer->addChildAtPosition(particles, Anchor::Center, { 0.0f, -27.5f }, anchor::center);
 
     cw::addHelpButton(
         m_mainLayer,
@@ -197,15 +276,16 @@ bool KofiPopup::init() {
     );
     discordBtn->setID("discord-btn");
     discordBtn->setScale(0.875f);
+    discordBtn->setScaleMultiplier(1.25f);
 
     m_mainLayer->addChildAtPosition(discordBtn, Anchor::BottomLeft, { 20.0f, 20.0f });
 
     return true;
 }
 
-KofiPopup* KofiPopup::create() {
+KofiPopup* KofiPopup::create(ZStringView bg) {
     auto ret = new KofiPopup();
-    if (ret->init()) {
+    if (ret->init(bg)) {
         ret->autorelease();
         return ret;
     };
