@@ -8,6 +8,8 @@
 
 #include <Geode/ui/Button.hpp>
 
+#include <Geode/loader/Mod.hpp>
+
 #include <Geode/binding/ProfilePage.hpp>
 #include <Geode/binding/FLAlertLayer.hpp>
 
@@ -22,7 +24,12 @@ namespace cw {
 
     namespace popups {
         CW_API_DLL FLAlertLayer* showDiscord();
-        CW_API_DLL void showSupport();
+        CW_API_DLL void showSupport(std::optional<geode::ZStringView> bg = std::nullopt);
+
+        CW_API_DLL void showMod(geode::Mod* mod = geode::Mod::get());
+        CW_API_DLL void showChangelog(geode::Mod* mod = geode::Mod::get());
+        CW_API_DLL void showKeybinds(std::optional<geode::KeybindCategory> category = std::nullopt, geode::Mod* mod = geode::Mod::get());
+        CW_API_DLL void showIssueReports(geode::Mod* mod = geode::Mod::get());
     };
 
     CW_API_DLL geode::Button* createProfileBtn(GJUserScore* user, geode::ZStringView font = cw::font::big);

@@ -1,5 +1,7 @@
 #include <rhatt/ui/utils.hpp>
 
+#include <rhatt/ui/nodes/KofiSetting.hpp>
+
 #include <rhatt/util/rng.hpp>
 
 #include <Geode/ui/MDPopup.hpp>
@@ -68,8 +70,24 @@ FLAlertLayer* cw::popups::showDiscord() {
     );
 }
 
-void cw::popups::showSupport() {
-    return openSupportPopup(Mod::get());
+void cw::popups::showSupport(std::optional<ZStringView> bg) {
+    return KofiPopup::create(bg)->show();
+}
+
+void cw::popups::showMod(Mod* mod) {
+    return openInfoPopup(mod);
+}
+
+void cw::popups::showChangelog(Mod* mod) {
+    openChangelogPopup(mod);
+}
+
+void cw::popups::showKeybinds(std::optional<KeybindCategory> category, Mod* mod) {
+    openKeybindsPopup(category, mod);
+}
+
+void cw::popups::showIssueReports(Mod* mod) {
+    openIssueReportPopup(mod);
 }
 
 Button* cw::createProfileBtn(GJUserScore* user, ZStringView font) {

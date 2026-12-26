@@ -119,7 +119,7 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
     auto btn = Button::createWithNode(
         btnSpr,
         [bgSpr = std::move(bgSpr)](auto) {
-            KofiPopup::create(bgSpr)->show();
+            web::openLinkInBrowser("https://cwrk.cc/kofi");
         }
     );
     btn->setID("support-me-btn");
@@ -189,7 +189,7 @@ std::shared_ptr<KofiSettingV3> KofiSettingNodeV3::getSetting() const noexcept {
     return std::static_pointer_cast<KofiSettingV3>(SettingNodeV3::getSetting());
 }
 
-bool KofiPopup::init(ZStringView bgSpr) {
+bool KofiPopup::init(std::optional<ZStringView> bgSpr) {
     if (!Popup::init(275.0f, 160.0f, "GJ_square04.png")) return false;
 
     setID("kofi"_rat);
@@ -206,7 +206,7 @@ bool KofiPopup::init(ZStringView bgSpr) {
 
     m_mainLayer->addChildAtPosition(bgClip, Anchor::Center);
 
-    auto bg = cue::RepeatingBackground::create(bgSpr.c_str(), 0.625f, cue::RepeatMode::X, m_mainLayer->getContentSize());
+    auto bg = cue::RepeatingBackground::create((bgSpr.value_or(getRandomGameBg())).c_str(), 0.5f, cue::RepeatMode::X, m_mainLayer->getContentSize());
     bg->setColor(colors::darkGray);
     bg->setSpeed(0.5f);
 
@@ -243,8 +243,6 @@ bool KofiPopup::init(ZStringView bgSpr) {
     supportBtn->setScaleMultiplier(1.125f);
     supportBtn->setEnabled(false);
     supportBtn->setScale(0.0f);
-
-    supportBtn->setAnimationType(Button::AnimationType::Custom);
 
     static constexpr auto SUPPORT_BTN_SCALE = 1.75f;
 
@@ -300,7 +298,7 @@ bool KofiPopup::init(ZStringView bgSpr) {
     return true;
 }
 
-KofiPopup* KofiPopup::create(ZStringView bg) {
+KofiPopup* KofiPopup::create(std::optional<ZStringView> bg) {
     auto ret = new KofiPopup();
     if (ret->init(bg)) {
         ret->autorelease();

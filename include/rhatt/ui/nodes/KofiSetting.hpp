@@ -45,10 +45,10 @@ namespace cw {
 
         class CW_API_DLL KofiPopup final : public geode::Popup {
         protected:
-            bool init(geode::ZStringView bg);
+            bool init(std::optional<geode::ZStringView> bg);
 
         public:
-            static KofiPopup* create(geode::ZStringView bg);
+            static KofiPopup* create(std::optional<geode::ZStringView> bg = std::nullopt);
         };
     };
 };

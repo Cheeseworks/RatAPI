@@ -9,7 +9,7 @@
 #include <Geode/utils/function.hpp>
 
 namespace cw::ui {
-    class NumberInputPopup final : public geode::Popup {
+    class CW_API_DLL NumberInputPopup final : public geode::Popup {
         struct Impl;
         std::unique_ptr<Impl> m_impl;
 

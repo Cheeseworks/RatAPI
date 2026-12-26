@@ -5,7 +5,7 @@
 #include <Geode/ui/LazySprite.hpp>
 
 namespace cw::ui {
-    class WebSprite final : public cocos2d::CCNodeRGBA {
+    class CW_API_DLL WebSprite final : public cocos2d::CCNodeRGBA {
         struct Impl;
         std::unique_ptr<Impl> m_impl;
 
