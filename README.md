@@ -1,10 +1,10 @@
 <div align="center">
-<h1><a href="https://geode-sdk.org/mods/cheeseworks.template"><img src="logo.png" width="25" alt="The mod's logo." /></a> Template</h1>
+<h1><a href="https://geode-sdk.org/mods/cheeseworks.api"><img src="logo.png" width="25" alt="The mod's logo." /></a> Rat API</h1>
 
-[![Mod Version](https://api.geode-sdk.org/v1/mods/cheeseworks.template/status_badge?stat=version)](https://geode-sdk.org/mods/cheeseworks.template)
-[![Downloads](https://api.geode-sdk.org/v1/mods/cheeseworks.template/status_badge?stat=downloads)](https://geode-sdk.org/mods/cheeseworks.template)
-[![Geometry Dash Version](https://api.geode-sdk.org/v1/mods/cheeseworks.template/status_badge?stat=gd_version)](https://geode-sdk.org/mods/cheeseworks.template)
-[![Geode Version](https://api.geode-sdk.org/v1/mods/cheeseworks.template/status_badge?stat=geode_version)](https://geode-sdk.org/mods/cheeseworks.template)
+[![Mod Version](https://api.geode-sdk.org/v1/mods/cheeseworks.api/status_badge?stat=version)](https://geode-sdk.org/mods/cheeseworks.api)
+[![Downloads](https://api.geode-sdk.org/v1/mods/cheeseworks.api/status_badge?stat=downloads)](https://geode-sdk.org/mods/cheeseworks.api)
+[![Geometry Dash Version](https://api.geode-sdk.org/v1/mods/cheeseworks.api/status_badge?stat=gd_version)](https://geode-sdk.org/mods/cheeseworks.api)
+[![Geode Version](https://api.geode-sdk.org/v1/mods/cheeseworks.api/status_badge?stat=geode_version)](https://geode-sdk.org/mods/cheeseworks.api)
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://kofi.cheeseworks.gay/)
 </div>

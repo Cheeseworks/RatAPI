@@ -12,6 +12,7 @@
 #include <cue/Util.hpp>
 
 #include <Geode/ui/BoxedLabel.hpp>
+#include <Geode/ui/BasedButtonSprite.hpp>
 #include <Geode/ui/ButtonBackgroundSprite.hpp>
 
 #include <Geode/utils/web.hpp>

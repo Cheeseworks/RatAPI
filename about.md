@@ -1,5 +1,5 @@
 # Rat API
-**My mod template for convenience!**
+**Miscellaneous utilities for my mods.**
 
 <cd>by [Cheeseworks](user:6408873)!</c>
 

@@ -12,14 +12,15 @@
     "developers": [
         "Cheeseworks"
     ],
-    "description": "Discuss mods directly in-game.",
+    "description": "Miscellaneous utilities for my mods.",
     "links": {
         "source": "https://github.com/Cheeseworks/RatAPI",
         "homepage": "https://www.cheeseworks.gay/",
         "community": "https://cwrk.cc/discord"
     },
     "tags": [
-        "api"
+        "api",
+        "developer"
     ],
     "api": {
         "include": [
