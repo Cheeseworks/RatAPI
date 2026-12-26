@@ -226,7 +226,7 @@ bool KofiPopup::init(ZStringView bgSpr) {
 
     m_mainLayer->addChildAtPosition(border, Anchor::Center);
 
-    auto label = BoxedLabel::create("You can choose to <cd>donate a humble amount</c> or <cg>pay for a mod comission</c> as a means to support me. <cy>Press the badge below</c> to get started.", font::chat, m_mainLayer->getContentWidth() - 12.5f);
+    auto label = BoxedLabel::create("You can choose to <cd>donate a humble amount</c> or <cg>pay for a mod commission</c> as a means to support me. <cy>Press the badge below</c> to get started.", font::chat, m_mainLayer->getContentWidth() - 20.0f);
     label->setTextScale(0.5f);
     label->setBoxColor(colors::rat::gray);
     label->setBoxOpacity(255);
@@ -245,23 +245,31 @@ bool KofiPopup::init(ZStringView bgSpr) {
 
     m_mainLayer->addChildAtPosition(supportBtn, Anchor::Center, { 0.0f, -27.5f });
 
-    supportBtn->runAction(
-        CCEaseExponentialInOut::create(
-            CCScaleTo::create(0.875f, 1.75f)
-        )
-    );
-
-    static constexpr auto PARTICLE_STRING = "25,2065,2,885,3,705,155,3,156,4,21,1006,22,1006,145,50a-1a1.25a0.25a25a90a0a20a0a50a50a0a0a0a0a0a0a5a3a0a0a1a0a1a0a1a0a1a0a2a1a0a0a1a0a1a0a1a0a1a0a0a0a0a0a0a42a100a0a-360a0a0a2a1a0a0a0a41a0a0a0a0a0a0a0a0a0a0a0a0a0a0;";
+    static constexpr auto PARTICLE_STRING = "30,2065,2,885,3,705,155,3,156,4,21,1006,22,1006,145,50a-1a1.25a0.25a25a90a0a20a0a40a40a0a0a0a0a0a0a6a4a0a0a1a0a1a0a1a0a1a0a3a2a0a0a1a0a1a0a1a0a1a0a0a0a0a0a0a42a100a0a-360a0a0a2a1a0a0a0a41a0a0a0a0a0a0a0a0a0a0a0a0a0a0;";
 
     auto particles = GameToolbox::particleFromString(PARTICLE_STRING, CCParticleSystemQuad::create(), false);
-    particles->resetSystem();
-    particles->update(0.125f);
+    particles->setScale(1.125f);
     particles->setStartColor(to4F(to4B(colors::rat::gray)));
     particles->setZOrder(-1);
 
-    cue::rescaleToMatch(particles, supportBtn->getScaledContentWidth() * 1.25f);
+    particles->stopSystem();
 
-    m_mainLayer->addChildAtPosition(particles, Anchor::Center, { 0.0f, -27.5f }, anchor::center);
+    bgClip->addChildAtPosition(particles, Anchor::Center, { 0.0f, -27.5f }, anchor::center, false);
+
+    supportBtn->runAction(
+        CCSequence::createWithTwoActions(
+
+            CCEaseExponentialInOut::create(
+                CCScaleTo::create(0.875f, 1.75f)
+            ),
+            CallFuncExt::create(
+                [particles]() {
+                    particles->resetSystem();
+                    particles->update(0.125f);
+                }
+            )
+        )
+    );
 
     cw::addHelpButton(
         m_mainLayer,
