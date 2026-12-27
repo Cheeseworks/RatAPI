@@ -35,6 +35,6 @@ namespace cw {
     CW_API_DLL geode::Button* createProfileBtn(GJUserScore* user, geode::ZStringView font = cw::font::big);
     CW_API_DLL geode::Button* createProfileBtn(std::string username, int accountID, geode::ZStringView font = cw::font::big);
 
-    CW_API_DLL geode::ZStringView getRandomGameBg();
-    CW_API_DLL geode::ZStringView getRandomGameGrnd();
+    CW_API_DLL std::string getRandomGameBg();
+    CW_API_DLL std::string getRandomGameGrnd();
 };

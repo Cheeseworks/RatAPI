@@ -89,15 +89,15 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
 
     addChildAtPosition(clip, Anchor::Center);
 
-    std::string bgSpr{ getRandomGameBg() };
+    auto bgSpr = getRandomGameBg();
 
-    auto bg = CCSprite::create(bgSpr.c_str());
-    bg->setScale(getContentWidth() / bg->getScaledContentWidth());
+    auto bg = cue::RepeatingBackground::create(bgSpr.c_str(), 0.375f, cue::RepeatMode::X, clip->getContentSize());
     bg->setColor(colors::darkGray);
     bg->setOpacity(200);
+    bg->setSpeed(0.375f);
     bg->setZOrder(-9);
 
-    clip->addChildAtPosition(bg, Anchor::Center, { 0.0f, bg->getScaledContentHeight() * 0.2f });
+    clip->addChildAtPosition(bg, Anchor::BottomLeft, {}, anchor::left);
 
     impl::addGradient(clip, -8);
 
@@ -105,7 +105,7 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
         CCSprite::createWithSpriteFrameName("particle_357_001.png"),
         "Support me on Ko-fi!",
         cw::font::gold,
-        "GE_button_03.png"_gode
+        "btn_base_kofi.png"_rat
     );
     btnSpr->setPadding(Padding{ 12.5f, 6.75f, 15.0f, 6.75f });
     btnSpr->setNodeScale(1.75f);
@@ -119,6 +119,7 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
     auto btn = Button::createWithNode(
         btnSpr,
         [bgSpr = std::move(bgSpr)](auto) {
+            Notification::create("Opening in browser...", NotificationIcon::Loading)->show();
             web::openLinkInBrowser("https://cwrk.cc/kofi");
         }
     );

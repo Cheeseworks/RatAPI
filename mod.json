@@ -7,7 +7,7 @@
         "ios": "2.2091"
     },
     "id": "cheeseworks.api",
-    "name": "Rat API",
+    "name": "Rat's Library",
     "version": "1.0.0",
     "developers": [
         "Cheeseworks"
@@ -29,7 +29,8 @@
     },
     "resources": {
         "sprites": [
-            "resources/*.png"
+            "resources/*.png",
+            "resources/btns/base/*.png"
         ],
         "spritesheets": {
             "CW_btns": [

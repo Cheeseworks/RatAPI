@@ -108,10 +108,10 @@ Button* cw::createProfileBtn(std::string username, int accountID, ZStringView fo
     return btn;
 }
 
-ZStringView cw::getRandomGameBg() {
+std::string cw::getRandomGameBg() {
     return fmt::format("game_bg_{:02}_001.png", rng::get(59, 1));
 }
 
-ZStringView cw::getRandomGameGrnd() {
+std::string cw::getRandomGameGrnd() {
     return fmt::format("groundSquare_{:02}_001.png", rng::get(22, 1));
 }

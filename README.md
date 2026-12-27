@@ -1,5 +1,5 @@
 <div align="center">
-<h1><a href="https://geode-sdk.org/mods/cheeseworks.api"><img src="logo.png" width="25" alt="The mod's logo." /></a> Rat API</h1>
+<h1><a href="https://geode-sdk.org/mods/cheeseworks.api"><img src="logo.png" width="25" alt="The mod's logo." /></a> Rat's Library</h1>
 
 [![Mod Version](https://api.geode-sdk.org/v1/mods/cheeseworks.api/status_badge?stat=version)](https://geode-sdk.org/mods/cheeseworks.api)
 [![Downloads](https://api.geode-sdk.org/v1/mods/cheeseworks.api/status_badge?stat=downloads)](https://geode-sdk.org/mods/cheeseworks.api)
@@ -12,17 +12,7 @@
 ---
 
 ## About
-This mod just has utilities and other stuff I use in my other mods. It does not do anything on its own.
-
----
-
-### Credits
-- **[aprycyn](https://github.com/cattodev/)**: bro faaaaattt
-
----
-
-![preview](previews/preview-1.png)
-![preview](previews/preview-2.png)
+This mod just has utilities and other convenient stuff I use in my other mods to ease development. *It does not do anything on its own*.
 
 ---
 

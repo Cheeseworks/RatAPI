@@ -1,4 +1,4 @@
-# Rat API
+# Rat's Library
 **Miscellaneous utilities for my mods.**
 
 <cd>by [Cheeseworks](user:6408873)!</c>
@@ -6,12 +6,7 @@
 ---
 
 ## About
-This mod just has utilities and other stuff I use in my other mods. It does not do anything on its own.
-
----
-
-### Credits
-- **[aprycyn](user:7711499)**: bro faaaaattt
+This mod just has utilities and other convenient stuff I use in my other mods to ease development. *It does not do anything on its own*.
 
 ---
 
