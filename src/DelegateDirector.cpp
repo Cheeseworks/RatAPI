@@ -27,8 +27,6 @@ DelegateDirector::DelegateDirector() : m_impl(std::make_unique<Impl>()) {}
 DelegateDirector::~DelegateDirector() = default;
 
 void DelegateDirector::loadLevelsFinished(CCArray* search, const char* key, int) {
-    GameLevelManager::sharedState()->m_levelManagerDelegate = nullptr;
-
 #ifdef CW_TESTING
     log::trace("Received finished request with key {}", key);
 #endif
@@ -64,8 +62,6 @@ void DelegateDirector::loadLevelsFinished(CCArray* search, const char* key, int)
 }
 
 void DelegateDirector::loadLevelsFailed(const char* key, int) {
-    GameLevelManager::sharedState()->m_levelManagerDelegate = nullptr;
-
     log::warn("Received failed request with key {}", key);
 
     if (auto const it = m_impl->levelCallbacks.find(key); it != m_impl->levelCallbacks.end()) {
@@ -93,8 +89,6 @@ void DelegateDirector::loadLevelsFailed(const char* key, int) {
 }
 
 void DelegateDirector::levelDownloadFinished(GJGameLevel* level) {
-    GameLevelManager::sharedState()->m_levelDownloadDelegate = nullptr;
-
 #ifdef CW_TESTING
     log::trace("Received finished level download request for level ID {}", level->m_levelID);
 #endif
@@ -112,14 +106,10 @@ void DelegateDirector::levelDownloadFinished(GJGameLevel* level) {
 }
 
 void DelegateDirector::levelDownloadFailed(int response) {  // ???
-    GameLevelManager::sharedState()->m_levelDownloadDelegate = nullptr;
-
     log::warn("Received failed level download request with response code {}", response);
 }
 
 void DelegateDirector::getUserInfoFinished(GJUserScore* score) {
-    GameLevelManager::sharedState()->m_userInfoDelegate = nullptr;
-
 #ifdef CW_TESTING
     log::trace("Received finished request for account ID {}", score->m_accountID);
 #endif
@@ -137,8 +127,6 @@ void DelegateDirector::getUserInfoFinished(GJUserScore* score) {
 }
 
 void DelegateDirector::getUserInfoFailed(int id) {
-    GameLevelManager::sharedState()->m_userInfoDelegate = nullptr;
-
     log::warn("Received failed request for account ID {}", id);
 
     if (auto const it = m_impl->userIDCallbacks.find(id); it != m_impl->userIDCallbacks.end()) {
@@ -158,8 +146,6 @@ void DelegateDirector::userInfoChanged(GJUserScore* score) {
 }
 
 void DelegateDirector::getUserListFinished(CCArray* scores, UserListType type) {
-    GameLevelManager::sharedState()->m_userListDelegate = nullptr;
-
     if (auto const it = m_impl->userListCallbacks.find(type); it != m_impl->userListCallbacks.end()) {
         it->second(Ok(scores->asExt<GJUserScore>()));
         m_impl->userListCallbacks.erase(it);
@@ -171,8 +157,6 @@ void DelegateDirector::getUserListFinished(CCArray* scores, UserListType type) {
 }
 
 void DelegateDirector::getUserListFailed(UserListType type, GJErrorCode errorType) {
-    GameLevelManager::sharedState()->m_userListDelegate = nullptr;
-
     if (auto const it = m_impl->userListCallbacks.find(type); it != m_impl->userListCallbacks.end()) {
         it->second(Err("Request failed with code {}", (int)errorType));
         m_impl->userListCallbacks.erase(it);
