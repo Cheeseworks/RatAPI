@@ -1,12 +1,9 @@
 #include <rhatt/util/web.hpp>
 
-#include <Geode/loader/Mod.hpp>
-
 using namespace geode::prelude;
 using namespace cw;
 
-web::WebRequest request::base() {
-    auto mod = Mod::get();
+web::WebRequest request::base(Mod* mod) {
     auto loader = Loader::get();
 
     return web::WebRequest()
