@@ -3,7 +3,7 @@
 using namespace geode::prelude;
 using namespace cw;
 
-Result<CCPoint> cw::json::Serialize<CCPoint>::fromJson(Value const& value) {
+Result<CCPoint> json::Serialize<CCPoint>::fromJson(Value const& value) {
     CCPoint out;
 
     GEODE_UNWRAP_INTO(out.x, value["x"].asFloat());
@@ -12,7 +12,7 @@ Result<CCPoint> cw::json::Serialize<CCPoint>::fromJson(Value const& value) {
     return Ok(out);
 }
 
-cw::json::Value cw::json::Serialize<CCPoint>::toJson(CCPoint const& value) {
+json::Value json::Serialize<CCPoint>::toJson(CCPoint const& value) {
     Value out;
     out["x"] = value.x;
     out["y"] = value.y;
@@ -20,7 +20,7 @@ cw::json::Value cw::json::Serialize<CCPoint>::toJson(CCPoint const& value) {
     return out;
 }
 
-Result<CCSize> cw::json::Serialize<CCSize>::fromJson(Value const& value) {
+Result<CCSize> json::Serialize<CCSize>::fromJson(Value const& value) {
     CCSize out;
 
     GEODE_UNWRAP_INTO(out.width, value["width"].asFloat());
@@ -29,7 +29,7 @@ Result<CCSize> cw::json::Serialize<CCSize>::fromJson(Value const& value) {
     return Ok(out);
 }
 
-cw::json::Value cw::json::Serialize<CCSize>::toJson(CCSize const& value) {
+json::Value json::Serialize<CCSize>::toJson(CCSize const& value) {
     Value out;
     out["width"] = value.width;
     out["height"] = value.height;
@@ -37,20 +37,20 @@ cw::json::Value cw::json::Serialize<CCSize>::toJson(CCSize const& value) {
     return out;
 }
 
-Result<asp::Duration> cw::json::Serialize<asp::Duration>::fromJson(Value const& value) {
+Result<asp::Duration> json::Serialize<asp::Duration>::fromJson(Value const& value) {
     GEODE_UNWRAP_INTO(auto _utime, value.asUInt());
     return Ok(asp::Duration::fromSecs(_utime));
 }
 
-cw::json::Value cw::json::Serialize<asp::Duration>::toJson(asp::Duration const& value) {
+json::Value json::Serialize<asp::Duration>::toJson(asp::Duration const& value) {
     return Value{ value.seconds() };
 }
 
-Result<asp::SystemTime> cw::json::Serialize<asp::SystemTime>::fromJson(Value const& value) {
+Result<asp::SystemTime> json::Serialize<asp::SystemTime>::fromJson(Value const& value) {
     GEODE_UNWRAP_INTO(auto _utime, value.asUInt());
     return Ok(asp::SystemTime::fromUnix(_utime));
 }
 
-cw::json::Value cw::json::Serialize<asp::SystemTime>::toJson(asp::SystemTime const& value) {
+json::Value json::Serialize<asp::SystemTime>::toJson(asp::SystemTime const& value) {
     return Value{ value.timeSinceEpoch() };
 }

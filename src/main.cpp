@@ -4,7 +4,8 @@
 #include <Geode/loader/ModEvent.hpp>
 
 using namespace geode::prelude;
+using namespace cw;
 
 $on_mod(Loaded) {
-    (void)Mod::get()->registerCustomSettingType("kofi", &cw::KofiSettingV3::parse);
+    (void)Mod::get()->registerCustomSettingType("kofi", &KofiSettingV3::parse);
 }

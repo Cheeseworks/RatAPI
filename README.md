@@ -19,7 +19,7 @@ This mod just has utilities and other convenient stuff I use in my other mods to
 ### Use
 This mod contains common sprites and UI nodes that my other mods make use of. It also has a lot of convenient utilities carried over from the previous *[rhatt's geode sillies](https://github.com/Cheeseworks/rhatts-geode-sillies)* library. This mod was made to allow internal changes and bugfixes to carry over to my other mods without having to manually update each one, and of course, to reduce binary size on each mod.
 
-First, note everything is under the **`cw::`** namespace. Avoid declaring `using namespace cw;`.
+First, note everything is under the **`cw`** namespace. Avoid declaring `using namespace cw;`.
 
 ```cpp
 #include <rhatt/prelude.h>
