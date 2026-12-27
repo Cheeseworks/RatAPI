@@ -40,7 +40,6 @@ namespace cw {
             CW_API_DLL std::string versatile(std::string_view singular, std::string_view plural, int64_t amount);
         };
 
-#ifdef CW_GEODE_ID
         namespace internal {
             template <ConstexprString Prefix, char Sep, ConstexprString Lit>
             consteval auto join() {
@@ -55,7 +54,6 @@ namespace cw {
                 });
             }
         };
-#endif
     };
 };
 
