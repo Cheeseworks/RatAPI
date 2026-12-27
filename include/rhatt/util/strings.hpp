@@ -36,8 +36,8 @@ namespace cw {
         }
 
         namespace plurals {
-            CW_API_DLL std::string appendS(std::string_view word, uint64_t amount, bool uppercase = false);
-            CW_API_DLL std::string versatile(std::string_view singular, std::string_view plural, uint64_t amount);
+            CW_API_DLL std::string appendS(std::string_view word, int64_t amount, bool uppercase = false);
+            CW_API_DLL std::string versatile(std::string_view singular, std::string_view plural, int64_t amount);
         };
 
 #ifdef CW_GEODE_ID

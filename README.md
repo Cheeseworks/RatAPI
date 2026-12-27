@@ -29,7 +29,7 @@ class $modify(MenuLayer) {
         auto rawr = cw::WebSprite::create({ 67.0f, 42.0f });
         // and do stuff...
     }
-};
+}; // :3
 ```
 
 Feel free to explore the headers! The majority of this API contains oversimplified helpers for commonly-used utilities and nodes.
@@ -47,7 +47,7 @@ A [proposed Geode feature](https://github.com/geode-sdk/geode/pull/2315) that se
 #### `DelegateDirector`
 > `<rhatt/util/DelegateDirector.hpp>`
 
-An overengineered singleton that inherits a bunch of user and level-related delegates and provides a cleaner callback-based API. This is how badly I *didn't* wanna deal with manually parsing Boomlings web requests...
+An overengineered, possibly silly singleton that inherits a bunch of user and level-related delegates and provides a cleaner callback-based API. This is how badly I *didn't* wanna deal with manually parsing Boomlings web requests...
 
 ---
 

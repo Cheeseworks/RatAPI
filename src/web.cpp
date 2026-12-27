@@ -3,7 +3,7 @@
 using namespace geode::prelude;
 using namespace cw;
 
-web::WebRequest request::base(Mod* mod) {
+web::WebRequest request::base(uint64_t timeout, Mod* mod) {
     auto loader = Loader::get();
 
     return web::WebRequest()
@@ -17,7 +17,7 @@ web::WebRequest request::base(Mod* mod) {
                 loader->getGameVersion()
             )
         )
-        .timeout(asp::Duration::fromSecs(15));
+        .timeout(asp::Duration::fromSecs(timeout));
 }
 
 web::WebRequest request::setBytes(geode::utils::web::WebRequest other, ByteVector data) {

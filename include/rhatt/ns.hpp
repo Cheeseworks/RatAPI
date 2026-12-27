@@ -1,7 +1,5 @@
 #pragma once
 
-#include <Geode/platform/platform.hpp>
-
 #include "DLL.hpp"
 
 namespace matjson {};

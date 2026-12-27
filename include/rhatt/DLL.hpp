@@ -1,5 +1,7 @@
 #pragma once
 
+#include <Geode/platform/platform.hpp>
+
 #ifdef GEODE_IS_WINDOWS
 #ifdef RatLib_EXPORTS
 #define CW_API_DLL __declspec(dllexport)
