@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../ns.hpp"
+
 #include <Geode/cocos/cocoa/CCGeometry.h>
 
 namespace cw::anchor {

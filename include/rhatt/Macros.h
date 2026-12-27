@@ -1,5 +1,7 @@
 #pragma once
 
+#include "DLL.hpp"
+
 #define CW_OWNER 6408873
 
 #define CW_API_ID "cheeseworks.api"
