@@ -15,15 +15,15 @@ namespace cw::ui {
 
         void onExit() override;
 
-        bool init(cocos2d::CCSize size, bool loadingCircle);
+        bool init(cocos2d::CCSize const& size, bool loadingCircle);
 
     public:
         using LoadResult = geode::Result<geode::ByteVector>;
 
-        using LoadCallback = geode::Function<void(LoadResult)>;
+        using LoadCallback = geode::Function<void(geode::Result<>)>;
         using LoadFuture = arc::Future<LoadResult>;
 
-        static WebSprite* create(cocos2d::CCSize size, bool loadingCircle = true);
+        static WebSprite* create(cocos2d::CCSize const& size, bool loadingCircle = true);
 
         void setRequestInfo(geode::utils::web::WebRequest request);
 

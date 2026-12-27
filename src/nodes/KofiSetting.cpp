@@ -2,6 +2,7 @@
 
 #include <rhatt/ns.hpp>
 
+#include <rhatt/ui/anchor.hpp>
 #include <rhatt/ui/consts.hpp>
 #include <rhatt/ui/utils.hpp>
 
@@ -29,14 +30,13 @@ using namespace cw;
 namespace cw::impl {
     inline auto addGradient(CCClippingNode* clip, std::optional<int> zOrder = std::nullopt) {
         auto grad = CCLayerGradient::create(to4B(colors::rat::pink, 125), to4B(colors::rat::gray, 125), { 45.0f, 45.0f });
-        grad->setAnchorPoint({ 0.5f, 0.5f });
         grad->ignoreAnchorPointForPosition(false);
         grad->setContentSize(clip->getContentSize());
         grad->setBlendFunc({ GL_ONE, GL_ONE_MINUS_SRC_ALPHA });
         grad->setOpacity(100);
         grad->setZOrder(zOrder.value_or(CW_HIGHEST_Z));
 
-        clip->addChildAtPosition(grad, Anchor::Center);
+        clip->addChildAtPosition(grad, Anchor::Center, {}, anchor::center);
 
         return grad;
     }
@@ -83,11 +83,10 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
     getButtonMenu()->setVisible(false);
 
     auto clip = CCClippingNode::create(getChildByType<CCLayerColor>());
-    clip->setAnchorPoint({ 0.5f, 0.5f });
     clip->setContentSize(getContentSize());
     clip->setAlphaThreshold(0.0f);
 
-    addChildAtPosition(clip, Anchor::Center);
+    addChildAtPosition(clip, Anchor::Center, {}, anchor::center);
 
     auto bgSpr = getRandomGameBg();
 
@@ -201,11 +200,10 @@ bool KofiPopup::init(std::optional<ZStringView> bgSpr) {
 
     auto bgClip = CCClippingNode::create(m_bgSprite);
     bgClip->setZOrder(-2);
-    bgClip->setAnchorPoint(anchor::center);
     bgClip->setContentSize(m_mainLayer->getContentSize());
     bgClip->setAlphaThreshold(0.0f);
 
-    m_mainLayer->addChildAtPosition(bgClip, Anchor::Center);
+    m_mainLayer->addChildAtPosition(bgClip, Anchor::Center, {}, anchor::center);
 
     auto bg = cue::RepeatingBackground::create((bgSpr.value_or(getRandomGameBg())).c_str(), 0.5f, cue::RepeatMode::X, m_mainLayer->getContentSize());
     bg->setColor(colors::darkGray);
@@ -232,7 +230,7 @@ bool KofiPopup::init(std::optional<ZStringView> bgSpr) {
     label->setBoxColor(colors::rat::gray);
     label->setBoxOpacity(255);
 
-    m_mainLayer->addChildAtPosition(label, Anchor::Top, { 0.0f, -35.0f }, { 0.5f, 1.0f });
+    m_mainLayer->addChildAtPosition(label, Anchor::Top, { 0.0f, -35.0f }, anchor::top);
 
     auto supportBtn = Button::createWithSpriteFrameName(
         "badge_cw_kofi.png"_rat,

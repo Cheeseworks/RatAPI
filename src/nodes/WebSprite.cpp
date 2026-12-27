@@ -1,5 +1,7 @@
 #include <rhatt/ui/nodes/WebSprite.hpp>
 
+#include <rhatt/ui/anchor.hpp>
+
 #include <rhatt/util/web.hpp>
 
 #include <Geode/utils/async.hpp>
@@ -12,7 +14,6 @@ using namespace cw;
 struct WebSprite::Impl final {
     LazySprite* spr = nullptr;
 
-    CCSize size;
     bool loadingCircle = true;
     std::string cacheKey;
 
@@ -27,8 +28,7 @@ struct WebSprite::Impl final {
 WebSprite::WebSprite() : m_impl(std::make_unique<Impl>()) {}
 WebSprite::~WebSprite() = default;
 
-bool WebSprite::init(CCSize size, bool loadingCircle) {
-    m_impl->size = size;
+bool WebSprite::init(CCSize const& size, bool loadingCircle) {
     m_impl->loadingCircle = loadingCircle;
 
     if (!CCNodeRGBA::init()) return false;
@@ -127,7 +127,7 @@ void WebSprite::rescaleContainer() {
 void WebSprite::resetImage() {
     if (m_impl->spr) m_impl->spr->removeFromParent();
 
-    m_impl->spr = LazySprite::create(m_impl->size, m_impl->loadingCircle);
+    m_impl->spr = LazySprite::create(getContentSize(), m_impl->loadingCircle);
     m_impl->spr->setID("sprite");
     m_impl->spr->setAutoResize(true);
 
@@ -140,7 +140,7 @@ void WebSprite::resetImage() {
                     m_impl->cacheKey
                 );
             }
-            m_impl->callback(Ok(m_impl->imgData));
+            m_impl->callback(Ok());
         };
     });
 
@@ -159,7 +159,7 @@ LazySprite* WebSprite::getInner() const noexcept {
     return m_impl->spr;
 }
 
-WebSprite* WebSprite::create(CCSize size, bool loadingCircle) {
+WebSprite* WebSprite::create(CCSize const& size, bool loadingCircle) {
     auto ret = new WebSprite();
     if (ret->init(size, loadingCircle)) {
         ret->autorelease();

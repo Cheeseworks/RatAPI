@@ -2,6 +2,7 @@
 
 #include "../ns.hpp"
 
+#include "anchor.hpp"
 #include "consts.hpp"
 #include "layout.hpp"
 #include "LinkButton.hpp"

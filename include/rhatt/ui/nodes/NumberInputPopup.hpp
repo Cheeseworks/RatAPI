@@ -9,7 +9,7 @@
 #include <Geode/utils/function.hpp>
 
 namespace cw::ui {
-    class CW_API_DLL NumberInputPopup final : public geode::Popup {
+    class CW_API_DLL [[deprecated("Use geode::NumberInputPopup instead")]] NumberInputPopup final : public geode::Popup {
         struct Impl;
         std::unique_ptr<Impl> m_impl;
 
@@ -25,7 +25,6 @@ namespace cw::ui {
         using SubmitCallback = geode::Function<void(NumberInputPopup*, double)>;
 
         static NumberInputPopup* create(double defValue, std::string title, std::optional<double> min = std::nullopt, std::optional<double> max = std::nullopt);
-
         static NumberInputPopup* create(double defValue, std::string title, geode::ZStringView bg, std::optional<double> min = std::nullopt, std::optional<double> max = std::nullopt);
 
         void setupSubmitBtn(geode::ZStringView text, geode::ZStringView bg = "GJ_button_01.png");

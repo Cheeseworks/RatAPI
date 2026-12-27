@@ -4,8 +4,6 @@
 
 #include "../Macros.h"
 
-#include "../util.hpp"
-
 #include "../base/concepts.hpp"
 
 #include <Geode/utils/string.hpp>

@@ -1,5 +1,7 @@
 #include <rhatt/ui/nodes/NumberInputPopup.hpp>
 
+#include <rhatt/ui/anchor.hpp>
+
 #include <rhatt/util/strings.hpp>
 
 #include <Geode/ui/SliderNode.hpp>
@@ -37,7 +39,7 @@ struct NumberInputPopup::Impl final {
 
     void validateString(std::string const& str) {
         m_value = numFromString<double>(str).unwrapOr(m_default);
-        this->updateInput();
+        updateInput();
     }
 };
 
@@ -53,14 +55,13 @@ bool NumberInputPopup::init(double defValue, std::string title, ZStringView bg, 
     if (min.has_value()) m_impl->m_min = *min;
     if (max.has_value()) m_impl->m_max = *max;
 
-    this->setTitle(std::move(title));
-    this->setCloseButtonColor(CircleBaseColor::Green);
+    setTitle(std::move(title));
+    setCloseButtonColor(CircleBaseColor::Green);
 
     m_title->setLimitLabelWidth(m_mainLayer->getContentWidth() - 65.0f, 0.7f);
 
     m_impl->m_inputContainer = CCNode::create();
     m_impl->m_inputContainer->setID("input-container");
-    m_impl->m_inputContainer->setAnchorPoint({ 0.5f, 0.5f });
     m_impl->m_inputContainer->setLayout(
         RowLayout::create()
             ->setGap(5.0f)
@@ -68,7 +69,7 @@ bool NumberInputPopup::init(double defValue, std::string title, ZStringView bg, 
             ->setAutoGrowAxis(0.1f)
             ->setGrowCrossAxis(true)
     );
-    m_mainLayer->addChildAtPosition(m_impl->m_inputContainer, Anchor::Center, { 0.0f, 5.0f });
+    m_mainLayer->addChildAtPosition(m_impl->m_inputContainer, Anchor::Center, { 0.0f, 5.0f }, anchor::center);
 
     m_impl->m_input = TextInput::create(55.0f, "Num");
     m_impl->m_input->setID("page-input");
@@ -84,7 +85,7 @@ bool NumberInputPopup::init(double defValue, std::string title, ZStringView bg, 
 
     m_impl->m_input->setEnterCallback([this](std::string const& str) {
         m_impl->validateString(str);
-        this->submit();
+        submit();
     });
 
     auto prev = Button::createWithSpriteFrameName(
@@ -121,23 +122,23 @@ bool NumberInputPopup::init(double defValue, std::string title, ZStringView bg, 
     m_impl->m_slider->linkTextInput(m_impl->m_input, m_impl->m_precision);
 
     m_impl->m_slider->setReleaseCallback([this](auto, float value) {
-        this->setValue(value);
+        setValue(value);
     });
 
     m_mainLayer->addChildAtPosition(m_impl->m_slider, Anchor::Center, { 0.0f, -20.0f });
 
-    this->enableSlider(false);
+    enableSlider(false);
 
     m_impl->m_resetBtn = Button::createWithSpriteFrameName(
         "GJ_resetBtn_001.png",
         [this](auto) {
-            this->setValue(m_impl->m_default);
+            setValue(m_impl->m_default);
         }
     );
     m_impl->m_resetBtn->setScale(0.875f);
     m_mainLayer->addChildAtPosition(m_impl->m_resetBtn, Anchor::TopRight, { -20.0f, -20.0f });
 
-    this->setupSubmitBtn("Submit", "GJ_button_01.png");
+    setupSubmitBtn("Submit", "GJ_button_01.png");
 
     m_impl->updateInput();
 
@@ -145,8 +146,8 @@ bool NumberInputPopup::init(double defValue, std::string title, ZStringView bg, 
 }
 
 void NumberInputPopup::submit() {
-    double num = std::clamp(this->getValue(), this->getMin(), this->getMax());
-    m_impl->m_callback ? m_impl->m_callback(this, num) : this->onClose(nullptr);
+    double num = std::clamp(getValue(), getMin(), getMax());
+    m_impl->m_callback ? m_impl->m_callback(this, num) : onClose(nullptr);
 }
 
 void NumberInputPopup::setupSubmitBtn(ZStringView text, ZStringView bg) {
@@ -155,7 +156,7 @@ void NumberInputPopup::setupSubmitBtn(ZStringView text, ZStringView bg) {
     m_impl->m_submitBtn = Button::createWithNode(
         ButtonSprite::create(text.c_str(), "goldFont.fnt", bg.c_str(), 0.8f),
         [this](auto) {
-            this->submit();
+            submit();
         }
     );
     m_impl->m_submitBtn->setID("submit-button");
@@ -203,7 +204,7 @@ void NumberInputPopup::setInputWidth(float width) {
 }
 
 void NumberInputPopup::setCloseButtonColor(CircleBaseColor color) {
-    this->setCloseButtonSpr(CircleButtonSprite::createWithSpriteFrameName("close.png"_gode, 0.875f, color), 0.825f);
+    setCloseButtonSpr(CircleButtonSprite::createWithSpriteFrameName("close.png"_gode, 0.875f, color), 0.825f);
 }
 
 void NumberInputPopup::showResetButton(bool show) {
@@ -257,7 +258,7 @@ NumberInputPopup* NumberInputPopup::create(double defValue, std::string title, Z
     if (ret->init(defValue, std::move(title), bg, min, max)) {
         ret->autorelease();
         return ret;
-    }
+    };
 
     delete ret;
     return nullptr;

@@ -20,11 +20,18 @@
     },
     "tags": [
         "api",
-        "developer"
+        "developer",
+        "utility",
+        "offline"
     ],
     "api": {
         "include": [
-            "include/rhatt/*.h*"
+            "include/rhatt/*.h*",
+            "include/rhatt/base/*.h*",
+            "include/rhatt/json/*.h*",
+            "include/rhatt/ui/*.h*",
+            "include/rhatt/ui/nodes/*.h*",
+            "include/rhatt/util/*.h*"
         ]
     },
     "resources": {

@@ -7,5 +7,6 @@
 #include "DelegateDirector.hpp"
 #include "level.hpp"
 #include "rng.hpp"
+#include "sfx.hpp"
 #include "strings.hpp"
 #include "web.hpp"
