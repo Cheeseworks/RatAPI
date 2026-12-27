@@ -16,6 +16,8 @@ This mod just has utilities and other convenient stuff I use in my other mods to
 
 ---
 
+---
+
 ### Changelog
 ###### What's new?!
 **[📜 View the latest updates and patches](./changelog.md)**
