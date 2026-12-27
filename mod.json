@@ -54,6 +54,10 @@
     "settings": {
         "kofi": {
             "type": "custom:kofi"
+        },
+        "info": {
+            "type": "info",
+            "description": "This mod has <co>no settings</c> as of yet..."
         }
     },
     "early-load": false
