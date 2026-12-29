@@ -279,7 +279,7 @@ bool KofiPopup::init(std::optional<ZStringView> bgSpr) {
 
     cw::addHelpButton(
         m_mainLayer,
-        "<cd>Thank you for your support!</c>"
+        "<cc>Thank you for enjoying my mods</c>, and <cd>thanks for considering supporting me</c>!"
     );
 
     auto discordBtn = Button::createWithSpriteFrameName(
