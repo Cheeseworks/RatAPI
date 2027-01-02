@@ -1,7 +1,5 @@
 #include <rhatt/ui/nodes/KofiSetting.hpp>
 
-#include <rhatt/ns.hpp>
-
 #include <rhatt/ui/anchor.hpp>
 #include <rhatt/ui/consts.hpp>
 #include <rhatt/ui/utils.hpp>
